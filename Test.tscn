@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://clquegjgj5axi"]
+
+[ext_resource type="PackedScene" uid="uid://7b1nnpscptr5" path="res://player.tscn" id="1_m2kui"]
+[ext_resource type="Script" path="res://Label.gd" id="2_7a7kr"]
+[ext_resource type="Script" path="res://Platform.gd" id="2_j2uus"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ndgn"]
+size = Vector2(263.069, 32.3887)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_m2kui")]
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(158, 627)
+script = ExtResource("2_j2uus")
+bounce_power = 500
+slip_power = 3000
+starting_property = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+position = Vector2(-2.31577, 3)
+scale = Vector2(1.14559, 1.59676)
+shape = SubResource("RectangleShape2D_3ndgn")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(454, 628)
+script = ExtResource("2_j2uus")
+bounce_power = 500
+slip_power = 10
+starting_property = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+scale = Vector2(1.14559, 1.59676)
+shape = SubResource("RectangleShape2D_3ndgn")
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(1007, 625)
+scale = Vector2(2.78436, 0.938215)
+script = ExtResource("2_j2uus")
+bounce_power = 500
+slip_power = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+scale = Vector2(1.14559, 1.59676)
+shape = SubResource("RectangleShape2D_3ndgn")
+
+[node name="Label" type="Label" parent="." node_paths=PackedStringArray("player")]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("2_7a7kr")
+player = NodePath("../Player")

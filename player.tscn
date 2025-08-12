@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://7b1nnpscptr5"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_ajmda"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yo05y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtkmf"]
+size = Vector2(20, 1)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_ajmda")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_yo05y")
+
+[node name="PlatformDetection" type="Area2D" parent="."]
+
+[node name="PlatformDetectionShape" type="CollisionShape2D" parent="PlatformDetection"]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_rtkmf")
+
+[connection signal="body_entered" from="PlatformDetection" to="." method="_on_platform_detection_body_entered"]
